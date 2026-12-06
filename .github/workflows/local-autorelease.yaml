@@ -45,7 +45,7 @@ jobs:
             files=$(git diff --name-only "$BEFORE" "$AFTER")
           fi
 
-          if echo "$files" | grep -Eq '\.(yaml)$'; then
+          if echo "$files" | grep -Eq '\.github/workflows/.*\.yaml$'; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
