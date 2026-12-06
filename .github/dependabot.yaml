@@ -23,6 +23,6 @@ updates:
     schedule:
       interval: weekly
     groups:
-      actions-deps:
+      codeql-actions:
         patterns:
           - github/codeql-action*
