@@ -170,3 +170,30 @@ jobs:
 ```
 
 Used by [slog-config](https://github.com/rkosegi/slog-config/actions/workflows/release-on-tag.yaml)
+
+- [stale](.github/workflows/stale.yaml)
+
+_This workflow checks for stale issues or pull requests in caller repo._
+
+in caller repo
+
+```yaml
+name: Close inactive issues
+on:
+  schedule:
+    - cron: 30 2 * * 1
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    permissions:
+      issues: write
+      pull-requests: write
+    uses: rkosegi/github-workflows/.github/workflows/stale.yaml@3f94b45bdf0a73674977a47fb1c268edbb276f4b # v0.0.21
+```
+
+Used by
+  - [k8s-footprint-exporter](https://github.com/rkosegi/k8s-footprint-exporter/actions/workflows/stale.yaml)
+  - [netflow-collector](https://github.com/rkosegi/netflow-collector/actions/workflows/stale.yaml)
+  - [jdownloader-go](https://github.com/rkosegi/jdownloader-go/actions/workflows/stale.yaml)
